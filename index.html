@@ -1174,6 +1174,7 @@ function startTrack(){
   track.target = raw;
   setTrackUI(true);
   $("tbTarget").textContent = (state.lastData && state.lastData.identity && state.lastData.identity.userName) || raw || "—";
+  paintTrack();
   if(!raw){
     setStatus("Live Track is on. Trace a profile to start auto-refresh.", "warn");
     toast("Live Track on — enter a target");
@@ -1259,21 +1260,15 @@ async function scan(opts){
     $("statScans").textContent = String(state.scans);
     state.connected = true;
 
-    if(track.on){
-      track.target = raw;
-      if(data.presence && data.presence.roomId){
-        track.lastRoomId = data.presence.roomId;
-        track.lastRoomName = data.presence.roomName || "";
-      }
-    }
-    if(!opts.silent){
-      // A fresh manual trace is for a new intent; do not probe the old room.
+    if(track.on) track.target = raw;
+    if(data.presence && data.presence.roomId){
+      track.lastRoomId = data.presence.roomId;
+      track.lastRoomName = data.presence.roomName || "";
+    } else if(!opts.silent){
+      // A fresh manual trace is a new intent; do not probe the old room.
+      // Auto-refreshes keep the last room so a returning target is found fast.
       track.lastRoomId = "";
       track.lastRoomName = "";
-      if(data.presence && data.presence.roomId){
-        track.lastRoomId = data.presence.roomId;
-        track.lastRoomName = data.presence.roomName || "";
-      }
     }
 
     render(data, raw);
@@ -1289,6 +1284,18 @@ async function scan(opts){
     if(!opts.silent){
       toast(msg, "err");
       if(!state.lastData) $("result").innerHTML = renderEmpty();
+    }
+    // A network-level failure on the permanent page usually means the tunnel
+    // was replaced. Re-resolve the endpoint and retry automatically.
+    if(isStaticHost() && err && err.name === "TypeError"){
+      state.connected = false;
+      setChip("error", "Offline");
+      if(!state.reconnectTimer){
+        state.reconnectTimer = setTimeout(function(){
+          state.reconnectTimer = null;
+          initConnection(true);
+        }, 5000);
+      }
     }
   } finally {
     clearTimeout(tmr);
