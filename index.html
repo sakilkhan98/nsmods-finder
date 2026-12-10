@@ -652,6 +652,7 @@ var HKDF_INFO = new TextEncoder().encode("darko-aes-key-v1");
    The direct tunnel page uses relative /api/scan. The GitHub Pages copy
    resolves the current tunnel URL from this small endpoint document. */
 var BOOTSTRAP_URL = "https://gist.githubusercontent.com/sakilkhan98/cc293f95bd36feb9591a99ff76138123/raw/endpoint.json";
+var BOOTSTRAP_API = "https://api.github.com/gists/cc293f95bd36feb9591a99ff76138123";
 var ENDPOINT_CACHE = "nsmods.endpoint.v2";
 
 var NS_LOGO = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
@@ -834,6 +835,30 @@ async function checkHealth(base){
   if(!h || h.ok !== true) throw new Error("Health check failed");
   return h;
 }
+
+// The gist is the authority. Its raw URL is CDN-cached for about five
+// minutes, so after a tunnel restart we ask the GitHub API first, which
+// carries the same document with a much shorter cache. Both are fallbacks
+// for each other; either one failing must not block discovery.
+async function fetchEndpointUrl(){
+  var stamp = Date.now();
+  if(BOOTSTRAP_API){
+    try {
+      var doc = await fetchJson(BOOTSTRAP_API + "?t=" + stamp, null, 9000);
+      var file = doc && doc.files && doc.files["endpoint.json"];
+      var parsed = file && file.content ? JSON.parse(file.content) : doc;
+      var viaApi = trimBase(parsed && parsed.url);
+      if(/^https:\/\//i.test(viaApi)) return viaApi;
+    } catch(e){ /* fall through to the raw document */ }
+  }
+  if(BOOTSTRAP_URL && BOOTSTRAP_URL.indexOf("REPLACE_WITH_GIST_ID") === -1){
+    var bootstrap = await fetchJson(BOOTSTRAP_URL + "?v=" + stamp, null, 9000);
+    var viaRaw = trimBase(bootstrap && bootstrap.url);
+    if(/^https:\/\//i.test(viaRaw)) return viaRaw;
+  }
+  return "";
+}
+
 async function resolveEndpoint(){
   if(!isStaticHost()){
     state.apiBase = "";
@@ -846,14 +871,10 @@ async function resolveEndpoint(){
   var override = trimBase(params.get("api"));
   if(override) candidates.push(override);
 
-  // The gist is the authority. Cache-bust so a tunnel restart is picked up.
-  if(BOOTSTRAP_URL && BOOTSTRAP_URL.indexOf("REPLACE_WITH_GIST_ID") === -1){
-    try {
-      var bootstrap = await fetchJson(BOOTSTRAP_URL + "?v=" + Date.now(), null, 9000);
-      var live = trimBase(bootstrap && bootstrap.url);
-      if(/^https:\/\//i.test(live)) candidates.push(live);
-    } catch(e){ /* fall back to the cached endpoint */ }
-  }
+  try {
+    var live = await fetchEndpointUrl();
+    if(live) candidates.push(live);
+  } catch(e){ /* fall back to the cached endpoint */ }
 
   var cached = trimBase(safeStorageGet(ENDPOINT_CACHE));
   if(cached) candidates.push(cached);
