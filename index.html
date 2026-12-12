@@ -309,7 +309,8 @@ img,svg{display:block}
 }
 .profile-link:hover{text-decoration:underline}
 .profile-link svg{width:12px;height:12px}
-.profile-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.profile-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.dl-label{margin-top:14px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .dl-btn{
   display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:8px;
   border:1px solid var(--line);background:#101722;color:#c9d6e5;
@@ -1097,6 +1098,7 @@ function renderProfile(idn, raw){
   var cover = idn.coverPic || "";
   var avatar = idn.profilePic || avatarFallback(idn);
   var actions = ''
+    + '<div class="dl-label">Profile data</div>'
     + '<div class="profile-actions" aria-label="Download profile data">'
     +   (idn.profilePic ? '<button type="button" class="dl-btn" data-dl="avatar">' + IC.photo + 'DP</button>' : '')
     +   (cover ? '<button type="button" class="dl-btn" data-dl="cover">' + IC.photo + 'Backcover</button>' : '')
