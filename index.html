@@ -1106,10 +1106,10 @@ function renderProfile(idn, raw){
     + '</div>';
   return ''
   + '<div class="card profile-card' + (cover ? ' has-cover' : '') + '">'
-  +   (cover ? '<div class="profile-cover" aria-hidden="true"><img src="' + esc(cover) + '" alt=""></div>' : '')
+  +   (cover ? '<div class="profile-cover" aria-hidden="true"><img src="' + esc(cover) + '" alt="" referrerpolicy="no-referrer"></div>' : '')
   +   '<div class="profile-main">'
   +     '<div class="avatar-wrap">'
-  +       '<img class="avatar" id="avImg" alt="Profile picture" src="' + esc(avatar) + '">'
+  +       '<img class="avatar" id="avImg" alt="Profile picture" src="' + esc(avatar) + '" referrerpolicy="no-referrer">'
   +       '<span class="avatar-badge">NS</span>'
   +     '</div>'
   +     '<div class="profile-copy">'
@@ -1227,13 +1227,34 @@ function render(data, raw){
   var av = $("avImg");
   if(av){
     av.onerror = function(){
-      av.onerror = null;
-      av.src = avatarFallback((state.lastData && state.lastData.identity) || {});
+      // A few locked profiles hand out a CDN URL that the browser cannot load
+      // directly (hotlink/referrer rules). Try the backend proxy once, then
+      // fall back to the initials avatar.
+      var src = av.getAttribute("src") || "";
+      if(src && src.indexOf("/asset?") < 0){
+        av.onerror = function(){
+          av.onerror = null;
+          av.src = avatarFallback((state.lastData && state.lastData.identity) || {});
+        };
+        av.src = apiPath("/asset?u=" + encodeURIComponent(src));
+      } else {
+        av.onerror = null;
+        av.src = avatarFallback((state.lastData && state.lastData.identity) || {});
+      }
     };
   }
   var coverImg = document.querySelector ? document.querySelector(".profile-cover img") : null;
   if(coverImg){
-    coverImg.onerror = function(){ this.style.display = "none"; };
+    coverImg.onerror = function(){
+      var src = this.getAttribute("src") || "";
+      if(src && src.indexOf("/asset?") < 0){
+        this.onerror = function(){ this.onerror = null; this.style.display = "none"; };
+        this.src = apiPath("/asset?u=" + encodeURIComponent(src));
+      } else {
+        this.onerror = null;
+        this.style.display = "none";
+      }
+    };
   }
 
   var detected = String(idn.language || (p && p.language) || "").trim();
