@@ -747,6 +747,24 @@ function extFromUrl(url, type){
 function safeName(value){
   return String(value || "profile").replace(/[^a-z0-9._-]+/gi, "_").replace(/^_+|_+$/g, "") || "profile";
 }
+function avatarFallback(idn){
+  idn = idn || {};
+  var label = String(idn.userName || idn.handle || "?").trim();
+  var match = label.match(/[\p{L}\p{N}]/u);
+  var ch = (match ? match[0] : "?").toUpperCase();
+  var seed = String(idn.handle || idn.userId || label);
+  var hue = 0;
+  for(var i=0;i<seed.length;i++) hue = (hue * 31 + seed.charCodeAt(i)) % 360;
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">'
+    + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+    + '<stop offset="0" stop-color="hsl(' + hue + ',52%,34%)"/>'
+    + '<stop offset="1" stop-color="hsl(' + ((hue + 42) % 360) + ',58%,22%)"/>'
+    + '</linearGradient></defs>'
+    + '<rect width="96" height="96" rx="24" fill="url(#g)"/>'
+    + '<text x="48" y="61" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="38" font-weight="800" fill="#eafffb">' + esc(ch) + '</text>'
+    + '</svg>';
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
 function downloadBlob(blob, filename){
   var url = URL.createObjectURL(blob);
   var a = document.createElement("a");
@@ -1063,6 +1081,7 @@ function renderProfile(idn, raw){
   if(!chips.length) chips.push({ text:"ShareChat", tone:"accent" });
   var profileHref = idn.handle ? "https://sharechat.com/profile/" + encodeURIComponent(idn.handle) : "";
   var cover = idn.coverPic || "";
+  var avatar = idn.profilePic || avatarFallback(idn);
   var actions = ''
     + '<div class="profile-actions" aria-label="Download profile data">'
     +   (idn.profilePic ? '<button type="button" class="dl-btn" data-dl="avatar">' + IC.photo + 'DP</button>' : '')
@@ -1074,7 +1093,7 @@ function renderProfile(idn, raw){
   +   (cover ? '<div class="profile-cover" aria-hidden="true"><img src="' + esc(cover) + '" alt=""></div>' : '')
   +   '<div class="profile-main">'
   +     '<div class="avatar-wrap">'
-  +       '<img class="avatar" id="avImg" alt="Profile picture" src="' + esc(idn.profilePic || NS_LOGO) + '">'
+  +       '<img class="avatar" id="avImg" alt="Profile picture" src="' + esc(avatar) + '">'
   +       '<span class="avatar-badge">NS</span>'
   +     '</div>'
   +     '<div class="profile-copy">'
@@ -1191,7 +1210,10 @@ function render(data, raw){
 
   var av = $("avImg");
   if(av){
-    av.onerror = function(){ av.src = NS_LOGO; };
+    av.onerror = function(){
+      av.onerror = null;
+      av.src = avatarFallback((state.lastData && state.lastData.identity) || {});
+    };
   }
   var coverImg = document.querySelector ? document.querySelector(".profile-cover img") : null;
   if(coverImg){
