@@ -750,8 +750,22 @@ function safeName(value){
 function avatarFallback(idn){
   idn = idn || {};
   var label = String(idn.userName || idn.handle || "?").trim();
-  var match = label.match(/[\p{L}\p{N}]/u);
-  var ch = (match ? match[0] : "?").toUpperCase();
+  var chars = Array.from ? Array.from(label) : label.split("");
+  var ch = "?";
+  for(var c=0;c<chars.length;c++){
+    var code = chars[c].charCodeAt(0);
+    if(/[A-Za-z0-9]/.test(chars[c]) ||
+       (code >= 0x0400 && code <= 0x04FF) ||
+       (code >= 0x0600 && code <= 0x06FF) ||
+       (code >= 0x0900 && code <= 0x0DFF) ||
+       (code >= 0x0E00 && code <= 0x0E7F) ||
+       (code >= 0x4E00 && code <= 0x9FFF) ||
+       (code >= 0xAC00 && code <= 0xD7AF)){
+      ch = chars[c];
+      break;
+    }
+  }
+  ch = ch.toUpperCase();
   var seed = String(idn.handle || idn.userId || label);
   var hue = 0;
   for(var i=0;i<seed.length;i++) hue = (hue * 31 + seed.charCodeAt(i)) % 360;
