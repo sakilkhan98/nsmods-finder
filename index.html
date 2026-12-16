@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0a1018">
-<title>NSMODS — ShareChat Intelligence</title>
+<title>NSMODS Finder Pro — ShareChat Profile Intelligence</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%23101822'/%3E%3Cpath d='M26 64V32h9l13 20 13-20h9v32H60V45L48 62 36 45v19z' fill='%233fd6c3'/%3E%3C/svg%3E">
 <meta name="description" content="NSMODS ShareChat Intelligence. Trace public profiles, review owned chatrooms, and check live room presence.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -453,6 +453,68 @@ img,svg{display:block}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
 </style>
+<style id="nsmods-pro-2026">
+/* ===== NSMODS Pro 2026 premium layer (overrides) ===== */
+:root{
+  --bg:#070b12; --panel:#101826; --panel-2:#142033; --line:rgba(148,184,255,.13);
+  --line-2:rgba(148,184,255,.24); --accent:#2dd4bf; --blue:#5ea8ff; --violet:#a78bfa;
+  --radius:20px; --shadow:0 24px 60px rgba(0,0,0,.38);
+}
+body{background:
+  radial-gradient(1100px 520px at 12% -12%,rgba(45,212,191,.14),transparent 60%),
+  radial-gradient(900px 480px at 88% -6%,rgba(94,168,255,.13),transparent 60%),
+  radial-gradient(700px 420px at 50% 115%,rgba(167,139,250,.08),transparent 60%),
+  linear-gradient(180deg,#070b12,#0a111d 45%,#070b12)}
+.wrap{max-width:1220px}
+.site-header{background:rgba(7,11,18,.78);border-bottom:1px solid rgba(148,184,255,.09)}
+.brand-mark{background:linear-gradient(135deg,#14b8a6,#3b82f6 58%,#8b5cf6);color:#fff;border:0;box-shadow:0 10px 26px rgba(45,212,191,.28);font-family:var(--sans);font-weight:800}
+.brand-name strong{font-size:17px;letter-spacing:.06em}
+.brand-name span{letter-spacing:.04em;text-transform:uppercase;font-size:10px}
+.kicker{color:#7ef0dd}
+.page-title{font-size:clamp(38px,6.4vw,62px);letter-spacing:-.04em}
+.page-title span{background:linear-gradient(92deg,#2dd4bf,#5ea8ff 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page-desc{font-size:16px;color:#a9bdd3}
+.feature{background:rgba(16,24,38,.72);border:1px solid rgba(148,184,255,.12);padding:8px 12px;border-radius:999px}
+.summary-card{background:linear-gradient(160deg,rgba(20,32,51,.92),rgba(13,20,32,.86));border-radius:18px;box-shadow:0 14px 36px rgba(0,0,0,.22)}
+.panel,.card{background:linear-gradient(180deg,rgba(19,28,43,.96),rgba(13,20,32,.96));border-color:rgba(148,184,255,.13);border-radius:20px}
+.panel-title{font-size:17px}
+.input-wrap{border-radius:14px;background:#08111c;border-color:#263a55}
+.input-wrap:focus-within{border-color:rgba(45,212,191,.75);box-shadow:0 0 0 4px rgba(45,212,191,.12)}
+.primary-btn{background:linear-gradient(135deg,#14b8a6,#2f7df6);color:#fff;border-radius:14px;box-shadow:0 14px 32px rgba(45,140,246,.28);font-size:14px;font-weight:800;letter-spacing:.01em}
+.primary-btn:hover{filter:brightness(1.07)}
+.track-toggle[aria-pressed="true"]{background:rgba(45,212,191,.1)}
+.status{border-radius:12px;background:#08111c}
+.chip.accent{background:rgba(45,212,191,.1);border-color:rgba(45,212,191,.3);color:#8ff3e2}
+.chip.blue{background:rgba(94,168,255,.1);border-color:rgba(94,168,255,.3);color:#a9cbff}
+.avatar{border-radius:22px;box-shadow:0 0 0 3px rgba(45,212,191,.22),0 16px 36px rgba(0,0,0,.4)}
+.avatar-badge{background:linear-gradient(135deg,#14b8a6,#3b82f6);color:#fff}
+.profile-cover{height:112px}
+.profile-cover img{opacity:.85}
+.presence-card.online{border-color:rgba(45,212,191,.34);background:linear-gradient(165deg,rgba(20,48,48,.55),rgba(13,20,32,.96) 55%)}
+.join-btn{background:linear-gradient(135deg,rgba(20,184,166,.22),rgba(59,130,246,.18));border-color:rgba(45,212,191,.35);color:#a7f3e7;border-radius:12px}
+.room{background:linear-gradient(180deg,#121c2b,#0f1726)}
+.room.live{border-color:rgba(45,212,191,.3)}
+.flag.live{background:rgba(45,212,191,.12)}
+.insights-card{margin-top:16px;padding:22px}
+.insights-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.insights-title{font-size:16px;font-weight:800;color:#f5f8fc;letter-spacing:-.01em}
+.insights-sub{margin-top:5px;font-size:12px;line-height:1.65;color:var(--muted);max-width:620px}
+.insights-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;border:1px solid rgba(45,212,191,.28);background:rgba(45,212,191,.07);color:#8ff3e2;font-size:11px;font-weight:700;white-space:nowrap}
+.insights-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.insight{min-width:0;padding:14px 15px;border-radius:16px;border:1px solid rgba(148,184,255,.12);background:rgba(8,16,28,.72)}
+.insight.wide{grid-column:span 2}
+.insight-label{display:block;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#7d93ad}
+.insight-value{display:block;margin-top:8px;font-size:17px;line-height:1.3;font-weight:800;color:#f3f7fb;word-break:break-word}
+.insight-value.accent{color:#7ef0dd}
+.insight-sub2{display:block;margin-top:5px;font-size:11px;line-height:1.6;color:#8ba0b8}
+.privacy-note{margin-top:12px;padding:14px 16px;border-radius:14px;border:1px solid rgba(242,196,109,.24);background:rgba(242,196,109,.06);font-size:12px;line-height:1.75;color:#e8d5a8}
+.privacy-note strong{color:#f6e3ae}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid rgba(45,212,191,.3);background:rgba(45,212,191,.07);color:#8ff3e2;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:14px}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 0 3px rgba(45,212,191,.15)}
+.section-title{font-size:15px}
+@media (max-width:980px){.insights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.insights-grid{grid-template-columns:1fr}.insight.wide{grid-column:auto}.insights-card{padding:16px}.page-title{font-size:36px}}
+</style>
 <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
 </head>
 <body>
@@ -461,8 +523,8 @@ img,svg{display:block}
     <a class="brand" href="./" aria-label="NSMODS home">
       <span class="brand-mark">NS</span>
       <span class="brand-name">
-        <strong>NSMODS</strong>
-        <span>ShareChat Intelligence</span>
+        <strong>NSMODS FINDER</strong>
+        <span>Profile · Rooms · Live Presence</span>
       </span>
     </a>
     <div class="header-right">
@@ -476,13 +538,16 @@ img,svg{display:block}
   <main>
     <section class="page-head">
       <div>
-        <p class="kicker">Public profile &amp; room intelligence</p>
-        <h1 class="page-title">ShareChat profile lookup,<br><span>built for clarity.</span></h1>
-        <p class="page-desc">Trace a public ShareChat profile to review identity details, owned chatrooms, and current live-room presence. No login required.</p>
+        <span class="hero-badge"><i aria-hidden="true"></i> NSMODS Finder Pro</span>
+        <p class="kicker">Public profile &amp; live-room intelligence</p>
+        <h1 class="page-title">Find any public ShareChat profile.<br><span>Instantly, beautifully.</span></h1>
+        <p class="page-desc">Trace a profile to review identity, account type, created &amp; joined chatrooms, audience insights and live-room presence — with Live Track watching for you, every 30 seconds.</p>
         <div class="feature-row" aria-label="Key features">
           <span class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No login required</span>
           <span class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>Live presence check</span>
           <span class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Encrypted requests</span>
+          <span class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M7 16v-5M12 16V7M17 16v-8"/></svg>Profile insights</span>
+          <span class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Live duration watch</span>
         </div>
       </div>
       <div class="summary-strip" aria-label="Summary">
@@ -491,11 +556,11 @@ img,svg{display:block}
           <strong class="summary-value accent">Unlimited</strong>
         </div>
         <div class="summary-card">
-          <span class="summary-label">Selected language</span>
+          <span class="summary-label">Room feed</span>
           <strong class="summary-value accent" id="statLang">Bengali</strong>
         </div>
         <div class="summary-card">
-          <span class="summary-label">Lookups this session</span>
+          <span class="summary-label">Traces this session</span>
           <strong class="summary-value" id="statScans">0</strong>
         </div>
       </div>
@@ -505,14 +570,14 @@ img,svg{display:block}
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h2 class="panel-title">Profile trace</h2>
-            <p class="panel-sub">Enter a ShareChat profile link, @handle, or user ID to retrieve public profile and room information.</p>
+            <h2 class="panel-title">Start a trace</h2>
+            <p class="panel-sub">Paste a profile link, @handle or numeric ID. We instantly show identity, insights, owned rooms and live presence.</p>
           </div>
         </div>
         <div class="panel-body">
           <div class="field-label">
-            <label for="inp">Target profile</label>
-            <span>URL / @handle / ID</span>
+            <label for="inp">ShareChat profile</label>
+            <span>Link / @handle / ID</span>
           </div>
           <div class="input-wrap">
             <svg class="leading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -527,7 +592,7 @@ img,svg{display:block}
             <div class="select-wrap">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
               <div class="select-meta">
-                <span>Feed language</span>
+                <span>Room language feed</span>
                 <select id="langSel" aria-label="Feed language">
                   <option value="Bengali">Bengali</option>
                   <option value="Kannada">Kannada</option>
@@ -556,7 +621,7 @@ img,svg{display:block}
           </div>
 
           <button type="button" class="primary-btn" id="goBtn">
-            <span id="goLabel">Trace profile</span>
+            <span id="goLabel">Trace Profile</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
           </button>
 
@@ -593,9 +658,9 @@ img,svg{display:block}
           <div class="empty-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           </div>
-          <h3>No profile selected</h3>
-          <p>Trace a public ShareChat profile to view identity details, owned chatrooms, and the current live-room presence status.</p>
-          <div class="empty-steps"><span>1. Enter profile</span><span>2. Run trace</span><span>3. Review results</span></div>
+          <h3>Nothing traced yet</h3>
+          <p>Paste a public ShareChat profile on the left. NSMODS will reveal identity, account insights, owned &amp; joined rooms — and whether the person is live right now.</p>
+          <div class="empty-steps"><span>1. Paste profile</span><span>2. Trace</span><span>3. Insights &amp; live room</span></div>
         </div>
       </div>
     </section>
@@ -603,14 +668,15 @@ img,svg{display:block}
 
   <footer class="site-footer">
     <div>
-      <div class="footer-brand">NSMODS <span>/ ShareChat Intelligence</span></div>
+      <div class="footer-brand">NSMODS FINDER PRO <span>/ ShareChat Intelligence</span></div>
       <div class="footer-links">
         <a href="https://t.me/Sharechat_ns_098" target="_blank" rel="noopener noreferrer">Telegram: @Sharechat_ns_098</a>
         <span>Public data only</span>
         <span>No login required</span>
+        <span>Private inbox data is never accessed</span>
       </div>
     </div>
-    <p class="footer-note">Presence is based on publicly available room audience signals and may miss private, hidden, or recently changed rooms. Use responsibly.</p>
+    <p class="footer-note">Live presence uses public room-audience signals and may miss private or hidden rooms. Location, login method, inbox and chat history are private on ShareChat and are labelled “Not public” — never guessed.</p>
   </footer>
 </div>
 
@@ -631,6 +697,10 @@ var HKDF_INFO = new TextEncoder().encode("darko-aes-key-v1");
 var BOOTSTRAP_URL = "https://gist.githubusercontent.com/sakilkhan98/cc293f95bd36feb9591a99ff76138123/raw/endpoint.json";
 var BOOTSTRAP_API = "https://api.github.com/gists/cc293f95bd36feb9591a99ff76138123";
 var ENDPOINT_CACHE = "nsmods.endpoint.v2";
+// Fallback: if gist fetch fails (e.g. opened as local file://), try these.
+var FALLBACK_ENDPOINTS = [
+  "https://projection-went-lined-vault.trycloudflare.com"
+];
 
 var NS_LOGO = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">' +
@@ -826,15 +896,31 @@ function downloadProfileDetails(){
   var idn = data.identity || {};
   var p = data.presence || {};
   var rooms = Array.isArray(data.matches) ? data.matches : (Array.isArray(data.chatrooms) ? data.chatrooms : []);
+  var stats = data.stats || {};
+  var obsRec = null;
+  try { obsRec = loadObserved()[observedKey(idn)] || null; } catch(e){}
   var lines = [
-    "NSMODS profile export",
+    "NSMODS FINDER PRO — profile export",
     "Generated: " + new Date().toISOString(),
     "",
     "Name: " + (idn.userName || ""),
     "Handle: " + (idn.handle ? "@" + idn.handle : ""),
     "User ID: " + (idn.userId || ""),
-    "Language: " + (idn.language || ""),
+    "Language (room feed): " + (idn.language || ""),
     "Private profile: " + (idn.privateProfile ? "yes" : "no"),
+    "Account type: " + ([idn.userType, idn.creatorType ? idn.creatorType + " creator" : ""].filter(Boolean).join(" / ") || "User"),
+    "Gender badge: " + (idn.genderBadge || "not published"),
+    "Verified: " + (idn.voluntarilyVerified ? "yes" : "no"),
+    "SC Blue: " + (idn.scBlueSubscribed ? "yes" : "no"),
+    "Location / login (phone-Gmail) / inbox-DM: NOT PUBLIC — ShareChat does not publish these",
+    "",
+    "Public insights:",
+    "Created chatrooms: " + ((stats.createdCount != null) ? stats.createdCount : rooms.length) + " (" + ((stats.liveCreatedCount != null) ? stats.liveCreatedCount : 0) + " live now)",
+    "Joined chatrooms: " + ((stats.joinedCount != null) ? stats.joinedCount : (data.joinedCount || 0)),
+    "Audience now (created rooms): " + (stats.totalListeners || 0) + " listeners, " + (stats.totalOnStage || 0) + " on stage, " + (stats.totalMembers || 0) + " members",
+    "Most active created room: " + (stats.mostActiveRoom ? ((stats.mostActiveRoom.roomName || "Chatroom") + " — " + (stats.mostActiveRoom.currentlyOnline || 0) + " listeners") : "—"),
+    "Last room activity: " + ((typeof fmtDateTime === "function") ? fmtDateTime(stats.lastActiveAt) : "—"),
+    "Observed live (this browser): " + (obsRec && obsRec.lastOnlineAt ? ("last seen live " + ((typeof fmtDateTime === "function") ? fmtDateTime(obsRec.lastOnlineAt) : "")) : "not observed yet"),
     "Profile picture: " + (idn.profilePic || "not available"),
     "Backcover: " + (idn.coverPic || "not available"),
     "",
@@ -847,7 +933,7 @@ function downloadProfileDetails(){
     "Listeners: " + (p.online ? String(p.onlineCount || 0) : "—"),
     "Presence method: " + methodLabel(p.method),
     "",
-    "Owned chatrooms: " + rooms.length
+    "Created chatrooms (list): " + rooms.length
   ];
   rooms.slice(0, 50).forEach(function(r, i){
     lines.push(
@@ -892,8 +978,18 @@ function bufToB64(buf){
   return btoa(bin);
 }
 async function securePost(payloadObj, signal){
+  // file:// is an insecure context: some browsers hide crypto.subtle there.
+  // Fall back to the read-only plain endpoint so a downloaded file still works.
   if(!window.crypto || !window.crypto.subtle){
-    throw new Error("Web Crypto unavailable. Open this page over HTTPS.");
+    var res = await fetch(apiPath("/api/scan/plain"), {
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body: JSON.stringify(payloadObj),
+      cache:"no-store",
+      signal: signal
+    });
+    if(!res.ok) throw new Error("Server HTTP " + res.status);
+    return await res.json();
   }
   var clientKp = await crypto.subtle.generateKey(
     { name:"ECDH", namedCurve:"P-256" }, true, ["deriveBits"]
@@ -978,10 +1074,14 @@ async function resolveEndpoint(){
   try {
     var live = await fetchEndpointUrl();
     if(live) candidates.push(live);
-  } catch(e){ /* fall back to the cached endpoint */ }
+  } catch(e){ /* fall back to cache/fallback */ }
 
   var cached = trimBase(safeStorageGet(ENDPOINT_CACHE));
   if(cached) candidates.push(cached);
+
+  if(typeof FALLBACK_ENDPOINTS !== "undefined" && FALLBACK_ENDPOINTS){
+    for(var k=0;k<FALLBACK_ENDPOINTS.length;k++) candidates.push(trimBase(FALLBACK_ENDPOINTS[k]));
+  }
 
   var seen = {};
   for(var i=0;i<candidates.length;i++){
@@ -1013,7 +1113,8 @@ async function initConnection(isRetry){
   } catch(e){
     state.connected = false;
     setChip("error", "Offline");
-    setStatus("The service is temporarily unavailable. Reconnecting automatically…", "err");
+    var msg = (e && e.message) ? e.message : "The service is temporarily unavailable.";
+    setStatus(msg + " Reconnecting automatically…", "err");
     if(!state.reconnectTimer){
       state.reconnectTimer = setTimeout(function(){
         state.reconnectTimer = null;
@@ -1086,13 +1187,128 @@ function renderNotFound(raw, note){
   + '</div>';
 }
 
+/* ===== observed-live tracking (measured by THIS browser, honest labels) ===== */
+var OBS_KEY = "nsmods.observed.v1";
+function loadObserved(){
+  try { return JSON.parse(localStorage.getItem(OBS_KEY) || "{}") || {}; } catch(e){ return {}; }
+}
+function saveObserved(o){ try { localStorage.setItem(OBS_KEY, JSON.stringify(o)); } catch(e){} }
+function observedKey(idn){ return String((idn && (idn.handle || idn.userId)) || "").toLowerCase(); }
+function noteObservation(idn, p){
+  var key = observedKey(idn);
+  if(!key || !(idn && idn.found)) return null;
+  var all = loadObserved();
+  var rec = all[key] || { firstOnlineAt:0, lastOnlineAt:0, lastSeenAt:0, roomId:"", roomName:"", seenCount:0 };
+  var now = Date.now();
+  rec.lastSeenAt = now;
+  if(p && p.online){
+    if(rec.roomId !== p.roomId || !rec.firstOnlineAt) rec.firstOnlineAt = now;
+    rec.lastOnlineAt = now;
+    rec.roomId = p.roomId || rec.roomId;
+    rec.roomName = p.roomName || rec.roomName;
+    rec.seenCount = Number(rec.seenCount || 0) + 1;
+  }
+  all[key] = rec;
+  saveObserved(all);
+  return rec;
+}
+function fmtDuration(ms){
+  ms = Number(ms || 0);
+  if(ms <= 0) return "—";
+  var sec = Math.floor(ms / 1000);
+  if(sec < 60) return sec + "s";
+  var min = Math.floor(sec / 60);
+  if(min < 60) return min + "m";
+  var h = Math.floor(min / 60);
+  if(h < 24) return h + "h " + (min % 60) + "m";
+  return Math.floor(h / 24) + "d " + (h % 24) + "h";
+}
+function fmtDateTime(ts){
+  if(!ts) return "—";
+  try { return new Date(ts).toLocaleString(); } catch(e){ return "—"; }
+}
+function fmtAgo(ts){
+  if(!ts) return "never";
+  var s = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if(s < 60) return s + "s ago";
+  var m = Math.floor(s / 60);
+  if(m < 60) return m + "m ago";
+  var h = Math.floor(m / 60);
+  if(h < 24) return h + "h ago";
+  return Math.floor(h / 24) + "d ago";
+}
+function insightTile(label, value, sub, wide, accent){
+  return '<div class="insight' + (wide ? " wide" : "") + '">'
+    + '<span class="insight-label">' + esc(label) + '</span>'
+    + '<span class="insight-value' + (accent ? " accent" : "") + '">' + esc(value) + '</span>'
+    + (sub ? '<span class="insight-sub2">' + esc(sub) + '</span>' : '')
+    + '</div>';
+}
+function renderInsights(data, idn, p, obs){
+  var stats = data.stats || {};
+  var roomsNow = Array.isArray(data.matches) ? data.matches : (Array.isArray(data.chatrooms) ? data.chatrooms : []);
+  var created = (stats.createdCount != null ? stats.createdCount : roomsNow.length);
+  var joined = (stats.joinedCount != null ? stats.joinedCount : (data.joinedCount || 0));
+  var liveCreated = (stats.liveCreatedCount != null ? stats.liveCreatedCount : roomsNow.filter(function(x){ return x.isLive; }).length);
+  var ownerActive = (stats.ownerActiveCount != null ? stats.ownerActiveCount : 0);
+  var listeners = Number(stats.totalListeners || 0);
+  var onStage = Number(stats.totalOnStage || 0);
+  var members = Number(stats.totalMembers || 0);
+  var accountBits = [];
+  if(idn.userType) accountBits.push(idn.userType);
+  if(idn.creatorType) accountBits.push(idn.creatorType + " creator");
+  if(!accountBits.length) accountBits.push("User");
+  if(idn.privateProfile) accountBits.push("Private");
+  else accountBits.push("Public");
+  if(idn.voluntarilyVerified) accountBits.push("Verified");
+  if(idn.scBlueSubscribed) accountBits.push("SC Blue");
+  var observedValue, observedSub;
+  if(p && p.online && obs && obs.firstOnlineAt){
+    observedValue = fmtDuration(Date.now() - obs.firstOnlineAt);
+    observedSub = "Live in this room since " + fmtDateTime(obs.firstOnlineAt) + " · " + (obs.seenCount || 0) + " checks by this browser";
+  } else if(obs && obs.lastOnlineAt){
+    observedValue = fmtAgo(obs.lastOnlineAt);
+    observedSub = "Last seen live " + fmtDateTime(obs.lastOnlineAt) + " · measured by this browser";
+  } else {
+    observedValue = "Not observed yet";
+    observedSub = "Keep Live Track on — duration is measured honestly from our own checks";
+  }
+  var most = stats.mostActiveRoom || null;
+  return ''
+  + '<section class="card insights-card" aria-label="Profile insights">'
+  +   '<div class="insights-head"><div>'
+  +     '<div class="insights-title">Profile Insights</div>'
+  +     '<p class="insights-sub">Every number below comes from the public profile and public room signals fetched in this trace. Private fields are labelled — never invented.</p>'
+  +   '</div><span class="insights-badge">● Public signals only</span></div>'
+  +   '<div class="insights-grid">'
+  +     insightTile("Profile language / server", idn.language || (p && p.language) || "—", "This is the room-language feed, not a GPS city. Exact location is not published.", false, true)
+  +     insightTile("Account type", accountBits.join(" · "), "User ID " + (idn.userId || "—") + (idn.genderBadge ? " · Badge: " + idn.genderBadge : ""), false, false)
+  +     insightTile("Chatrooms created", String(created), liveCreated + " live now · " + ownerActive + " with owner present", false, authoredAccent(created))
+  +     insightTile("Chatrooms joined", String(joined), "Public joined-room list (ALL) for this profile", false, false)
+  +     insightTile("Audience across created rooms", fmt(listeners) + " listening", onStage + " on stage · " + fmt(members) + " total members", false, false)
+  +     insightTile("Last room activity", fmtDateTime(stats.lastActiveAt), "Latest public activity signal from created rooms", false, false)
+  +     insightTile("Observed live (this browser)", observedValue, observedSub, false, Boolean(p && p.online))
+  +     insightTile("Rooms scanned this trace", fmt((p && p.scanned) || stats.scannedRooms || 0), "Public rooms probed to confirm live / offline status", false, false)
+  +     insightTile("Most active created room", most ? (most.roomName || "Chatroom") : "—", most ? ((most.currentlyOnline || 0) + " listening now · " + (most.activeMemberCount || 0) + " members" + (most.isLive ? " · LIVE" : "")) : "No created room data in this trace", true, Boolean(most && most.isLive))
+  +     insightTile("Location · Login · Inbox", "Not public", "Exact city/country, phone/Gmail login, DM list and “who chats most” are private on ShareChat. No public profile API exposes them — this tool never guesses.", true, false)
+  +   '</div>'
+  +   '<div class="privacy-note"><strong>Honest by design:</strong> NSMODS reads only public profile + public room data. It cannot — and will not — read a private inbox, message history, email/phone, or login method. “Most active room” above is the closest public signal; it is not a DM ranking.</div>'
+  + '</section>';
+}
+function authoredAccent(v){ return Number(v || 0) > 0; }
+
 function renderProfile(idn, raw){
   var name = idn.userName || (idn.handle ? "@" + idn.handle : raw);
   var handle = idn.handle ? "@" + idn.handle : (raw || "");
   var chips = [];
   if(idn.userId) chips.push({ text:"ID " + idn.userId });
-  if(idn.language) chips.push({ text:idn.language, tone:"accent" });
+  if(idn.language) chips.push({ text:idn.language + " feed", tone:"accent" });
   if(idn.privateProfile) chips.push({ text:"Private profile", tone:"amber" });
+  else chips.push({ text:"Public profile", tone:"accent" });
+  if(idn.genderBadge) chips.push({ text:idn.genderBadge, tone:"blue" });
+  if(idn.creatorType) chips.push({ text:idn.creatorType + " creator", tone:"blue" });
+  if(idn.voluntarilyVerified) chips.push({ text:"✓ Verified", tone:"accent" });
+  if(idn.scBlueSubscribed) chips.push({ text:"SC Blue", tone:"blue" });
   if(!chips.length) chips.push({ text:"ShareChat", tone:"accent" });
   var profileHref = idn.handle ? "https://sharechat.com/profile/" + encodeURIComponent(idn.handle) : "";
   var cover = idn.coverPic || "";
@@ -1126,7 +1342,7 @@ function renderProfile(idn, raw){
   + '</div>';
 }
 
-function renderPresence(p, idn){
+function renderPresence(p, idn, obs){
   p = p || {};
   if(!idn.found){
     return ''
@@ -1158,6 +1374,7 @@ function renderPresence(p, idn){
         (p.live ? { text:"Live now", tone:"accent" } : null),
         { text:role, tone:"blue" },
         { text:fmt(p.onlineCount) + " listeners online" },
+        (obs && obs.firstOnlineAt ? { text:"Observed live " + fmtDuration(Date.now() - obs.firstOnlineAt), tone:"accent" } : null),
         { text:methodLabel(p.method) }
       ].filter(Boolean))
   +   (p.roomLink
@@ -1203,25 +1420,27 @@ function render(data, raw){
   }
 
   var liveCount = rooms.filter(function(x){ return x.isLive; }).length;
+  var obs = noteObservation(idn, p);
   var html = ''
   + '<div class="grid">'
   +   '<div class="col sticky-col">'
   +     renderProfile(idn, raw)
-  +     renderPresence(p, idn)
+  +     renderPresence(p, idn, obs)
   +   '</div>'
   +   '<div class="col">'
   +     '<div class="section-head">'
-  +       '<div class="section-title">Owned chatrooms <span class="count">' + rooms.length + '</span></div>'
+  +       '<div class="section-title">Created chatrooms <span class="count">' + rooms.length + '</span></div>'
   +       '<div class="section-meta">' + liveCount + ' live</div>'
   +     '</div>';
 
   if(rooms.length){
     html += '<div class="room-list">' + rooms.map(renderRoom).join("") + '</div>';
   } else {
-    html += '<div class="rooms-empty"><h4>No owned chatrooms</h4><p>This profile has not created a public chatroom yet.</p></div>';
+    html += '<div class="rooms-empty"><h4>No created chatrooms</h4><p>This profile has not created a public chatroom yet. Joined-room signals are still shown in Profile Insights above.</p></div>';
   }
   if(data.note) html += '<div class="note">' + esc(data.note) + '</div>';
   html += '</div></div>';
+  html += renderInsights(data, idn, p, obs);
   $("result").innerHTML = html;
 
   var av = $("avImg");
@@ -1542,15 +1761,8 @@ function bind(){
 }
 
 function init(){
-  if(!window.crypto || !window.crypto.subtle){
-    setChip("error", "No crypto");
-    setStatus("Web Crypto is unavailable. Open this page over HTTPS.", "err");
-    $("goBtn").disabled = true;
-    $("liveToggle").disabled = true;
-    toast("Open via HTTPS to use this tool", "err");
-    return;
-  }
-
+  // Web Crypto may be hidden on file:// pages; securePost() falls back to the
+  // plain read-only endpoint in that case, so do not disable the UI here.
   bind();
   $("statLang").textContent = getLang();
   initConnection(false);
